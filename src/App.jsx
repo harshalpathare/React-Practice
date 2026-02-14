@@ -1,16 +1,50 @@
-import Counter from "./components/Counter";
-import useCounter from "./hooks/useCounter";
+import { useState } from "react";
+import TodoInput from "./components/TodoInput";
+import TodoList from "./components/TodoList";
 
 function App() {
-  const { count, increment, decrement } = useCounter();
+  // state to store all todos
+  const [todos, setTodos] = useState([]);
+
+  // function to add todo
+  function addTodo(text) {
+    const newTodo = {
+      id: Date.now(),
+      text: text,
+      completed: false
+    };
+
+    setTodos([...todos, newTodo]);
+  }
+
+  // delete todo
+  function deleteTodo(id) {
+    const updated = todos.filter(todo => todo.id !== id);
+    setTodos(updated);
+  }
+
+  // toggle complete
+  function toggleTodo(id) {
+    const updated = todos.map(todo => {
+      if (todo.id === id) {
+        return { ...todo, completed: !todo.completed };
+      }
+      return todo;
+    });
+
+    setTodos(updated);
+  }
 
   return (
-    <div>
-      <h1>My Counter App</h1>
-      <Counter 
-        count={count} 
-        increment={increment} 
-        decrement={decrement} 
+    <div style={{ textAlign: "center" }}>
+      <h1>My Todo App</h1>
+
+      <TodoInput addTodo={addTodo} />
+
+      <TodoList 
+        todos={todos}
+        deleteTodo={deleteTodo}
+        toggleTodo={toggleTodo}
       />
     </div>
   );
