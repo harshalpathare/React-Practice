@@ -1,35 +1,21 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function App() {
-  const [form, setForm] = useState({
-    name: "",
-    email: ""
-  });
+  const [users, setUsers] = useState([]);
 
-  function handleChange(e) {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value
-    });
-  }
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/users")
+      .then(res => res.json())
+      .then(data => setUsers(data));
+  }, []);
 
   return (
     <div>
-      <input
-        name="name"
-        placeholder="Enter username"
-        onChange={handleChange}
-      />
-
-      <input
-        name="password"
-        placeholder="Enter email"
-        onChange={handleChange}
-      />
-
-      <h3>{form.name} - {form.email}</h3>
+      {users.map(user => (
+        <p key={user.id}>{user.name}</p>
+      ))}
     </div>
   );
 }
  
-export default App;
+export default App; 
