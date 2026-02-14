@@ -1,13 +1,17 @@
-import useCounter from "./useCounter";
+import Counter from "./components/Counter";
+import useCounter from "./hooks/useCounter";
 
 function App() {
   const { count, increment, decrement } = useCounter();
 
   return (
     <div>
-      <h1>{count}</h1>
-      <button onClick={increment}>+</button>
-      <button onClick={decrement}>-</button>
+      <h1>My Counter App</h1>
+      <Counter 
+        count={count} 
+        increment={increment} 
+        decrement={decrement} 
+      />
     </div>
   );
 }
