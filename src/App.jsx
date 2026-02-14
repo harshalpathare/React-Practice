@@ -1,9 +1,5 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
-import Counter from "./Counter";
-import Like from "./Like";
+import List1 from "./Basic_List";
+import Keys_example from "./Keys_example";
 import Login from "./Login";
 
 function App() {
@@ -11,8 +7,8 @@ function App() {
     <div>
       <h1>My First React App 🚀</h1>
 
-      <Counter />
-      <Like />
+      <List1 />
+      <Keys_example />
       <Login />
     </div>
   );
